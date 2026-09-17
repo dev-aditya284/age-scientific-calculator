@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Premium Class 10 scientific and exact age calculator."
+  >
+
+  <meta
+    name="google-site-verification"
+    content="vvHqzgqA-ODQ3kNEd-geO_MtSbP4s34H0ANkL3R9UDY"
+  >
+
+  <title>Age + Scientific Calculator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="network" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+
+    <section
+      class="calculator-shell"
+      aria-label="Age and scientific calculator"
+    >
+
+      <!-- AGE CALCULATOR -->
+      <section
+        class="panel age-panel"
+        aria-labelledby="age-title"
+      >
+
+        <div class="eyebrow">PERSONAL UTILITY</div>
+
+        <h1 id="age-title">Age Calculator</h1>
+
+        <p class="subtitle">Calculate your exact age</p>
+
+        <div class="field-group">
+
+          <label for="dob">Date of birth</label>
+
+          <input
+            id="dob"
+            type="date"
+            max=""
+            autocomplete="bday"
+            aria-describedby="dob-help"
+          >
+
+          <div id="dob-help" class="field-help">
+            Use your local date. Future dates are not accepted.
+          </div>
+
+        </div>
+
+        <button
+          id="age-calculate"
+          class="primary-button"
+          type="button"
+        >
+          Calculate age
+        </button>
+
+        <div
+          id="age-error"
+          class="inline-error"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <div class="age-result" aria-live="polite">
+
+          <div class="result-label">Your age</div>
+
+          <div
+            class="age-metrics"
+            aria-label="Exact age"
+          >
+
+            <div>
+              <strong id="age-years">—</strong>
+              <span>Years</span>
+            </div>
+
+            <div>
+              <strong id="age-months">—</strong>
+              <span>Months</span>
+            </div>
+
+            <div>
+              <strong id="age-days">—</strong>
+              <span>Days</span>
+            </div>
+
+          </div>
+
+          <div class="info-list">
+
+            <div class="info-row">
+              <span>Born</span>
+              <strong id="age-born">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Next birthday</span>
+              <strong id="next-birthday">—</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Days until next birthday</span>
+              <strong id="days-until">—</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <div
+        class="panel-divider"
+        aria-hidden="true"
+      ></div>
+
+      <!-- SCIENTIFIC CALCULATOR -->
+      <section
+        class="panel calc-panel"
+        aria-labelledby="calc-title"
+      >
+
+        <div class="calc-header">
+
+          <div>
+
+            <div class="eyebrow">ACADEMIC TOOL</div>
+
+            <h2 id="calc-title">
+              Scientific Calculator
+            </h2>
+
+            <p class="subtitle">
+              Class 10 friendly • exact arithmetic
+            </p>
+
+          </div>
+
+          <div
+            class="mode-switch"
+            role="group"
+            aria-label="Calculator mode"
+          >
+
+            <button
+              class="mode-btn active"
+              data-mode="basic"
+              type="button"
+              aria-pressed="true"
+            >
+              Basic
+            </button>
+
+            <button
+              class="mode-btn"
+              data-mode="scientific"
+              type="button"
+              aria-pressed="false"
+            >
+              Scientific
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="display-wrap">
+
+          <div
+            id="expression-display"
+            class="expression-display"
+            aria-live="polite"
+          >
+            &nbsp;
+          </div>
+
+          <div
+            id="result-display"
+            class="result-display"
+            aria-live="polite"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="calc-toolbar">
+
+          <div
+            class="angle-switch"
+            role="group"
+            aria-label="Angle unit"
+          >
+
+            <button
+              class="angle-btn active"
+              data-angle="DEG"
+              type="button"
+              aria-pressed="true"
+            >
+              DEG
+            </button>
+
+            <button
+              class="angle-btn"
+              data-angle="RAD"
+              type="button"
+              aria-pressed="false"
+            >
+              RAD
+            </button>
+
+          </div>
+
+          <button
+            id="history-toggle"
+            class="tool-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="history-panel"
+          >
+            History
+          </button>
+
+          <div
+            id="ans-chip"
+            class="ans-chip"
+            aria-label="Previous answer"
+          >
+            ANS: —
+          </div>
+
+        </div>
+
+        <aside
+          id="history-panel"
+          class="history-panel"
+          aria-label="Calculation history"
+          hidden
+        >
+
+          <div class="history-head">
+
+            <span>Recent calculations</span>
+
+            <button
+              id="history-clear"
+              class="history-clear"
+              type="button"
+            >
+              Clear
+            </button>
+
+          </div>
+
+          <div
+            id="history-list"
+            class="history-list"
+          >
+
+            <div class="history-empty">
+              No calculations yet.
+            </div>
+
+          </div>
+
+        </aside>
+
+        <!-- SCIENTIFIC KEYS -->
+        <div
+          id="scientific-keys"
+          class="scientific-keys"
+          hidden
+          aria-label="Scientific functions"
+        >
+
+          <button
+            class="key function"
+            data-action="sqrt"
+            type="button"
+          >
+            √
+          </button>
+
+          <button
+            class="key function"
+            data-action="square"
+            type="button"
+          >
+            x²
+          </button>
+
+          <button
+            class="key function"
+            data-action="cube"
+            type="button"
+          >
+            x³
+          </button>
+
+          <button
+            class="key function"
+            data-action="power"
+            type="button"
+          >
+            xʸ
+          </button>
+
+          <button
+            class="key function"
+            data-action="reciprocal"
+            type="button"
+          >
+            1/x
+          </button>
+
+          <button
+            class="key function"
+            data-action="abs"
+            type="button"
+          >
+            |x|
+          </button>
+
+          <button
+            class="key function"
+            data-token="π"
+            type="button"
+          >
+            π
+          </button>
+
+          <button
+            class="key function"
+            data-token="e"
+            type="button"
+          >
+            e
+          </button>
+
+          <button
+            class="key function"
+            data-token="("
+            type="button"
+          >
+            (
+          </button>
+
+          <button
+            class="key function"
+            data-token=")"
+            type="button"
+          >
+            )
+          </button>
+
+          <button
+            class="key function"
+            data-action="factorial"
+            type="button"
+          >
+            n!
+          </button>
+
+          <button
+            class="key function"
+            data-action="log"
+            type="button"
+          >
+            log
+          </button>
+
+          <button
+            class="key function"
+            data-action="ln"
+            type="button"
+          >
+            ln
+          </button>
+
+          <button
+            class="key function"
+            data-action="sin"
+            type="button"
+          >
+            sin
+          </button>
+
+          <button
+            class="key function"
+            data-action="cos"
+            type="button"
+          >
+            cos
+          </button>
+
+          <button
+            class="key function"
+            data-action="tan"
+            type="button"
+          >
+            tan
+          </button>
+
+          <button
+            class="key function"
+            data-action="asin"
+            type="button"
+          >
+            sin⁻¹
+          </button>
+
+          <button
+            class="key function"
+            data-action="acos"
+            type="button"
+          >
+            cos⁻¹
+          </button>
+
+          <button
+            class="key function"
+            data-action="atan"
+            type="button"
+          >
+            tan⁻¹
+          </button>
+
+        </div>
+
+        <!-- MAIN KEYPAD -->
+        <div
+          class="keypad"
+          aria-label="Calculator keypad"
+        >
+
+          <button
+            class="key utility"
+            data-action="clear"
+            type="button"
+            aria-label="Clear"
+          >
+            C
+          </button>
+
+          <button
+            class="key operator"
+            data-token="÷"
+            type="button"
+            aria-label="Divide"
+          >
+            ÷
+          </button>
+
+          <button
+            class="key operator"
+            data-token="×"
+            type="button"
+            aria-label="Multiply"
+          >
+            ×
+          </button>
+
+          <button
+            class="key operator"
+            data-token="−"
+            type="button"
+            aria-label="Subtract"
+          >
+            −
+          </button>
+
+          <button
+            class="key number"
+            data-token="7"
+            type="button"
+          >
+            7
+          </button>
+
+          <button
+            class="key number"
+            data-token="8"
+            type="button"
+          >
+            8
+          </button>
+
+          <button
+            class="key number"
+            data-token="9"
+            type="button"
+          >
+            9
+          </button>
+
+          <button
+            class="key operator"
+            data-token="+"
+            type="button"
+            aria-label="Add"
+          >
+            +
+          </button>
+
+          <button
+            class="key number"
+            data-token="4"
+            type="button"
+          >
+            4
+          </button>
+
+          <button
+            class="key number"
+            data-token="5"
+            type="button"
+          >
+            5
+          </button>
+
+          <button
+            class="key number"
+            data-token="6"
+            type="button"
+          >
+            6
+          </button>
+
+          <button
+            class="key operator"
+            data-token="%"
+            type="button"
+            aria-label="Percent"
+          >
+            %
+          </button>
+
+          <button
+            class="key number"
+            data-token="1"
+            type="button"
+          >
+            1
+          </button>
+
+          <button
+            class="key number"
+            data-token="2"
+            type="button"
+          >
+            2
+          </button>
+
+          <button
+            class="key number"
+            data-token="3"
+            type="button"
+          >
+            3
+          </button>
+
+          <button
+            class="key equals"
+            data-action="equals"
+            type="button"
+            aria-label="Equals"
+          >
+            =
+          </button>
+
+          <button
+            class="key number wide"
+            data-token="0"
+            type="button"
+          >
+            0
+          </button>
+
+          <button
+            class="key number"
+            data-token="00"
+            type="button"
+          >
+            00
+          </button>
+
+          <button
+            class="key number"
+            data-token="."
+            type="button"
+          >
+            .
+          </button>
+
+          <button
+            class="key utility"
+            data-action="backspace"
+            type="button"
+            aria-label="Backspace"
+          >
+            ⌫
+          </button>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <div class="developer-credit">
+      Developed by Aditya Garg
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
