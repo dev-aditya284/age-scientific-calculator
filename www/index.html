@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/png" href="math.png">
+  <link rel="icon" type="image/png" href="/math.png">
 
   <link rel="stylesheet" href="style.css">
 
@@ -33,13 +33,36 @@
       <section class="panel age-panel" aria-labelledby="age-title">
         <div class="eyebrow">PERSONAL UTILITY</div>
         <h1 id="age-title">Age Calculator</h1>
-        <p class="subtitle">Calculate your exact age</p>
+        <p class="subtitle">Calculate your Exact Age</p>
 
         <div class="field-group">
-          <label for="dob">Date of birth</label>
-          <input id="dob" type="date" max="" autocomplete="bday" aria-describedby="dob-help">
-          <div id="dob-help" class="field-help">Use your local date. Future dates are not accepted.</div>
-        </div>
+  <label for="dob">Date of birth</label>
+
+  <div class="dob-input-wrap">
+    <input id="dob" type="text"
+      placeholder="DD-MM-YYYY"
+      inputmode="numeric"
+      maxlength="10"
+      autocomplete="bday"
+      aria-describedby="dob-help">
+
+    <button id="dob-calendar-btn"
+      class="dob-calendar-btn"
+      type="button"
+      aria-label="Choose date">
+      📅
+    </button>
+
+    <input id="dob-picker"
+      class="dob-picker"
+      type="date"
+      aria-label="Choose date">
+  </div>
+
+  <div id="dob-help" class="field-help">
+    Use your local date. Future dates are not accepted.
+  </div>
+</div>
 
         <button id="age-calculate" class="primary-button" type="button">Calculate age</button>
         <div id="age-error" class="inline-error" role="alert" aria-live="polite"></div>
@@ -53,10 +76,26 @@
           </div>
 
           <div class="info-list">
-            <div class="info-row"><span>Born</span><strong id="age-born">—</strong></div>
-            <div class="info-row"><span>Next birthday</span><strong id="next-birthday">—</strong></div>
-            <div class="info-row"><span>Days until next birthday</span><strong id="days-until">—</strong></div>
-          </div>
+  <div class="info-row">
+    <span>Born</span>
+    <strong id="age-born">—</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Next birthday</span>
+    <strong id="next-birthday">—</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Days until next birthday</span>
+    <strong id="days-until">—</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Birthday countdown</span>
+    <strong id="birthday-countdown">—</strong>
+  </div>
+</div>
         </div>
       </section>
 
@@ -65,9 +104,10 @@
       <section class="panel calc-panel" aria-labelledby="calc-title">
         <div class="calc-header">
           <div>
-            <div class="eyebrow">ACADEMIC TOOL</div>
+            <div class="eyebrow">Academic Tool</div>
             <h2 id="calc-title">Scientific Calculator</h2>
-            <p class="subtitle">Class 10 friendly • exact arithmetic</p>
+            <p class="subtitle">Exact Arithmetic</p>
+            <p class="calculator-features">Fast • Accurate • Scientific</p>
           </div>
           <div class="mode-switch" role="group" aria-label="Calculator mode">
             <button class="mode-btn active" data-mode="basic" type="button" aria-pressed="true">Basic</button>

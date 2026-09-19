@@ -16,18 +16,28 @@
     days: $('#age-days'),
     born: $('#age-born'),
     nextBirthday: $('#next-birthday'),
-    daysUntil: $('#days-until')
+    daysUntil: $('#days-until'),
+    countdown: $('#birthday-countdown')  
   };
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   function parseDateInput(value) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-    const [y, m, d] = value.split('-').map(Number);
-    const date = new Date(y, m - 1, d);
-    if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
-    date.setHours(0, 0, 0, 0);
-    return date;
+  if (!/^\d{2}-\d{2}-\d{4}$/.test(value)) return null;
+
+  const [d, m, y] = value.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+
+  if (
+    date.getFullYear() !== y ||
+    date.getMonth() !== m - 1 ||
+    date.getDate() !== d
+  ) {
+    return null;
   }
+
+  date.setHours(0, 0, 0, 0);
+  return date;
+}
 
   function localToday() {
     const now = new Date();
@@ -89,6 +99,68 @@
     const days = Math.max(0, Math.round((next - today) / 86400000));
     return { next, days };
   }
+  let birthdayTimer = null;
+
+function startBirthdayCountdown(birth) {
+  if (birthdayTimer) {
+    clearInterval(birthdayTimer);
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+
+    let next = new Date(
+      year,
+      birth.getMonth(),
+      birth.getDate(),
+      0, 0, 0, 0
+    );
+
+    // Handle February 29 birthdays
+    if (
+      birth.getMonth() === 1 &&
+      birth.getDate() === 29 &&
+      next.getMonth() !== 1
+    ) {
+      next = new Date(year, 1, 28, 0, 0, 0, 0);
+    }
+
+    if (next <= now) {
+      const nextYear = year + 1;
+
+      next = new Date(
+        nextYear,
+        birth.getMonth(),
+        birth.getDate(),
+        0, 0, 0, 0
+      );
+
+      if (
+        birth.getMonth() === 1 &&
+        birth.getDate() === 29 &&
+        next.getMonth() !== 1
+      ) {
+        next = new Date(nextYear, 1, 28, 0, 0, 0, 0);
+      }
+    }
+
+    const difference = Math.max(0, next - now);
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    age.countdown.textContent =
+      `${days}d ${pad2(hours)}h ${pad2(minutes)}m ${pad2(seconds)}s`;
+  }
+
+  updateCountdown();
+  birthdayTimer = setInterval(updateCountdown, 1000);
+}
 
   function updateAge() {
     age.error.textContent = '';
@@ -111,20 +183,32 @@
       age.born.textContent = formatLongDate(birth);
       age.nextBirthday.textContent = formatLongDate(next.next);
       age.daysUntil.textContent = `${next.days} ${next.days === 1 ? 'day' : 'days'}`;
+      startBirthdayCountdown(birth);
     } catch (err) {
       age.error.textContent = 'Unable to calculate this date. Please check the input.';
     }
   }
 
-  const todayString = (() => {
-    const t = localToday();
-    return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`;
-  })();
-  age.dob.max = todayString;
-  age.dob.value = '2010-12-11';
-  age.calculate.addEventListener('click', updateAge);
-  age.dob.addEventListener('change', updateAge);
-  updateAge();
+  age.calculate.addEventListener('click', updateAge);;
+  const dobPicker = $('#dob-picker');
+const dobCalendarBtn = $('#dob-calendar-btn');
+
+dobCalendarBtn.addEventListener('click', () => {
+  if (typeof dobPicker.showPicker === 'function') {
+    dobPicker.showPicker();
+  } else {
+    dobPicker.click();
+  }
+});
+
+dobPicker.addEventListener('change', () => {
+  if (!dobPicker.value) return;
+
+  const [year, month, day] = dobPicker.value.split('-');
+
+  age.dob.value = `${day}-${month}-${year}`;
+});
+  
 
     // -----------------------------
   // Safe scientific expression parser
@@ -1197,11 +1281,20 @@
   // Keyboard support
   // -----------------------------
   window.addEventListener(
-    'keydown',
-    event => {
-      const key = event.key;
+  'keydown',
+  event => {
 
-      const map = {
+    // Let form fields receive normal keyboard input
+    if (
+      event.target.matches('input, textarea, select') ||
+      event.target.isContentEditable
+    ) {
+      return;
+    }
+
+    const key = event.key;
+
+    const map = {
         '*': '×',
         '/': '÷',
         '-': '−'

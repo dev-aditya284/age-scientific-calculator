@@ -110,7 +110,6 @@ h2 { font-size: clamp(24px, 2.7vw, 31px); }
 }
 #dob:hover { background: #191919; }
 #dob:focus { border-color: rgba(255,255,255,.28); box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
-#dob::-webkit-calendar-picker-indicator { filter: invert(1) grayscale(1); opacity: .85; cursor: pointer; }
 .field-help { margin-top: 8px; color: #626262; font-size: 11px; line-height: 1.5; }
 
 .primary-button {
@@ -283,4 +282,43 @@ h2 { font-size: clamp(24px, 2.7vw, 31px); }
     height: 45px;
     object-fit: contain;
     z-index: 9999;
+}
+
+.dob-input-wrap {
+  position: relative;
+}
+
+.dob-input-wrap #dob {
+  padding-right: 52px;
+}
+
+.dob-calendar-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.dob-calendar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dob-picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  border: 0;
 }
