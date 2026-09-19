@@ -256,7 +256,6 @@ h2 { font-size: clamp(24px, 2.7vw, 31px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
-<<<<<<< HEAD
 
 @font-face {
     font-family: "Akira Expanded";
@@ -275,5 +274,13 @@ h2 { font-size: clamp(24px, 2.7vw, 31px); }
     letter-spacing: 1px;
     color: #111;
 }
-=======
->>>>>>> 3937b1a4308bb4754edf73f4d6eaae8248286383
+
+.brand-logo {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    z-index: 9999;
+}
